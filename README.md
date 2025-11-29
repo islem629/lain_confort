@@ -1,66 +1,150 @@
+# 🧶 Laine Comfort -- Full Stack Application
 
-<h2>to run Project</h2>
-<p>cd front-end</p>
-<p>npm run start || ng serve </p>
+Spring Boot (Backend) + Angular (Frontend) + MySQL
 
+This project contains three main components:
 
-# FrontEnd
+-   **Product Service** -- Spring Boot (Backend 1)
+-   **Order Service** -- Spring Boot (Backend 2)
+-   **Front-end Application** -- Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.7.
+------------------------------------------------------------------------
 
-## Development server
+## 📂 Project Structure
 
-To start a local development server, run:
+    laine-comfort/
+    │
+    ├── back-end1/
+    │   └── product-service/
+    │
+    ├── back-end2/
+    │   └── order-service/
+    │
+    └── front-end/
+        └── angular-app/
 
-```bash
-ng serve
+------------------------------------------------------------------------
+
+## 🛠 Requirements
+
+Before running the project, you must install:
+
+-   **Java 17**
+
+-   **Node.js 18+**
+
+-   **Angular CLI**
+
+    ``` bash
+    npm install -g @angular/cli
+    ```
+
+-   **MySQL Server (WAMP SERVCER) **
+
+-   **Maven**
+
+------------------------------------------------------------------------
+
+# 🗄 1. Configure MySQL Databases
+
+Open MySQL and create the databases:
+
+``` sql
+CREATE DATABASE product_service_db;
+CREATE DATABASE order_service_db;
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+------------------------------------------------------------------------
 
-## Code scaffolding
+# 🔧 2. Configure Backend Properties
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 👉 Product Service
 
-```bash
-ng generate component component-name
-```
+Edit the file:\
+**`back-end1/product-service/src/main/resources/application.properties`**
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+    spring.datasource.url=jdbc:mysql://localhost:3306/product_service_db
+    spring.datasource.username=root
+    spring.datasource.password=YOUR_PASSWORD
 
-```bash
-ng generate --help
-```
+    spring.jpa.hibernate.ddl-auto=update
+    spring.jpa.show-sql=true
 
-## Building
+------------------------------------------------------------------------
 
-To build the project run:
+### 👉 Order Service
 
-```bash
-ng build
-```
+Edit the file:\
+**`back-end2/order-service/src/main/resources/application.properties`**
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+    spring.datasource.url=jdbc:mysql://localhost:3306/order_service_db
+    spring.datasource.username=root
+    spring.datasource.password=YOUR_PASSWORD
 
-## Running unit tests
+    spring.jpa.hibernate.ddl-auto=update
+    spring.jpa.show-sql=true
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+------------------------------------------------------------------------
 
-```bash
-ng test
-```
+# 🚀 3. Run Backend Services
 
-## Running end-to-end tests
+### ▶ Run Product Service
 
-For end-to-end (e2e) testing, run:
+    cd back-end1/product-service
+    mvn spring-boot:run
 
-```bash
-ng e2e
-```
+Runs on:\
+👉 **http://localhost:8080**
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+------------------------------------------------------------------------
 
-## Additional Resources
+### ▶ Run Order Service
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+    cd back-end2/order-service
+    mvn spring-boot:run
 
+Runs on:\
+👉 **http://localhost:8081**
+
+------------------------------------------------------------------------
+
+# 🌐 4. Run the Angular Frontend
+
+    cd front-end
+    npm install
+    ng serve --open
+
+The frontend will open at:\
+👉 **http://localhost:4200**
+
+------------------------------------------------------------------------
+
+# 🔗 Example API Endpoints
+
+### Product Service
+
+    GET  /api/products
+    POST /api/products
+
+### Order Service
+
+    GET  /api/orders
+    POST /api/orders
+
+------------------------------------------------------------------------
+
+# ✔ Notes
+
+-   Make sure **MySQL is running** before starting the Spring Boot
+    backends.
+-   Start both backends **before** running the Angular frontend.
+-   Replace `YOUR_PASSWORD` in properties files with your real MySQL
+    password.
+-   Do **NOT** commit passwords or API keys to GitHub.
+
+------------------------------------------------------------------------
+
+# 🎉 Project Ready!
+
+This README explains how to install, configure, and run the entire
+project without Docker.
